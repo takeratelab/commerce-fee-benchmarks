@@ -1,0 +1,4 @@
+provider,parent_company,free_monthly_usd,paid_monthly_usd,paid_annual_effective_monthly_usd,paid_annual_billed_usd,free_unlock_threshold_usd,holiday_surcharge_usd,holiday_surcharge_end,source_url
+printify,Fyul,0.0,39.0,24.99,299.0,,,,https://printify.com/pricing/
+printful,Fyul,0.0,24.99,,,12000.0,0.4,2027-01-17,https://help.printful.com/hc/en-us/articles/9748943912988-How-do-I-get-the-Printful-Growth-plan-for-free
+gelato,Gelato AS (Independent),0.0,,,,,,,https://www.gelato.com/

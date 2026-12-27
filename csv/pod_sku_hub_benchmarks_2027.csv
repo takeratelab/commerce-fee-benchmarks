@@ -1,0 +1,10 @@
+provider,parent_company,sku_key,sku_label,verification_tier,free_blank_usd,paid_blank_usd,ship_us_usd,ship_uk_usd,ship_eu_usd,ship_au_usd
+printify,Fyul,unisex_tee,Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee,public_catalog_estimate,11.29,9.04,3.99,4.95,5.2,7.5
+printify,Fyul,heavy_hoodie,Gildan 18500 Heavy Blend Hooded Sweatshirt,public_catalog_estimate,19.86,14.99,7.39,8.49,9.1,12.9
+printify,Fyul,mug_11oz,11oz White Glossy Ceramic Mug,public_catalog_estimate,5.03,3.75,5.5,5.8,6.1,8.9
+printful,Fyul,unisex_tee,Bella+Canvas 3001 Unisex Staple T-Shirt,public_catalog_estimate,11.92,9.4,4.95,4.79,4.99,7.99
+printful,Fyul,heavy_hoodie,Gildan 18500 Unisex Heavy Blend Hooded Sweatshirt,public_catalog_estimate,22.5,17.49,8.79,8.29,8.49,12.5
+printful,Fyul,mug_11oz,11oz White Glossy Ceramic Mug,public_catalog_estimate,6.95,5.26,6.99,6.29,6.49,9.49
+gelato,Gelato AS (Independent),unisex_tee,Bella+Canvas 3001 Unisex Jersey Tee,public_catalog_estimate,10.69,8.55,4.99,4.8,4.75,7.8
+gelato,Gelato AS (Independent),heavy_hoodie,Gildan 18500 Heavy Blend Pullover Hoodie,public_catalog_estimate,21.59,17.27,7.99,7.5,7.4,12.0
+gelato,Gelato AS (Independent),mug_11oz,11oz White Ceramic Mug,public_catalog_estimate,6.26,5.01,5.49,4.95,4.85,8.5

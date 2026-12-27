@@ -1,0 +1,342 @@
+{
+  "schema_version": "2027.1",
+  "audit_date": "2026-12-27",
+  "next_scheduled_audit": "2027-03-31",
+  "fx_reference_date": "2026-12-27",
+  "fx_reference_to_usd": {
+    "USD": 1.0,
+    "GBP": 1.28,
+    "EUR": 1.07,
+    "CAD": 0.695,
+    "AUD": 0.65,
+    "NZD": 0.59,
+    "SGD": 0.74
+  },
+  "fx_conversion_rule": "Convert listing_fee_usd (0.20), offsite_ads_order_cap_usd (100.0), and offsite_ads_lock_in_threshold_usd (10000.0) into active local currency via (usd_amount / fx_reference_to_usd[currency]) BEFORE summing with local payment fixed fees or comparing against local G.",
+  "currency_selector_options": ["USD", "GBP", "EUR", "CAD", "AUD"],
+  "tier1_regions": ["US", "CA", "UK", "EU_DE", "EU_FR", "EU_IT", "EU_ES", "AU", "NZ", "SG"],
+  "etsy_core": {
+    "listing_fee_usd": 0.20,
+    "transaction_fee_pct": 0.065,
+    "currency_conversion_fee_pct": 0.025,
+    "offsite_ads_optional_pct": 0.15,
+    "offsite_ads_mandatory_pct": 0.12,
+    "offsite_ads_order_cap_usd": 100.0,
+    "offsite_ads_lock_in_threshold_usd": 10000.0,
+    "fee_basis": "item_price + buyer_paid_shipping",
+    "source_url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "repricing_model": {
+      "algorithm": "piecewise_cap_boundary_first",
+      "critical_order_rule": "Never solve G_uncapped before checking the cap boundary. Evaluate pi_cap at G_cap = cap_local / r_ad first.",
+      "steps": [
+        "Step 1: Compute local cap threshold G_cap = cap_local / r_ad and net profit at boundary pi_cap = G_cap * (1 - R_uncapped) - F_base.",
+        "Step 2 (target_profit): If pi_cap >= target_profit, solve G_final = (target_profit + F_base) / (1 - R_uncapped). Else go to Step 3.",
+        "Step 2 (target_margin): If (pi_cap / G_cap) >= target_margin, solve G_final = F_base / (1 - R_uncapped - target_margin). Else go to Step 3.",
+        "Step 3 (capped regime): Compute R_capped (zero marginal Offsite Ad %) and F_capped = F_base + v_taxable * ad_share * cap_local. For target_profit, if (1 - R_capped) <= 0 return infeasible_guard else G_final = (target_profit + F_capped) / (1 - R_capped). For target_margin, if (1 - R_capped - target_margin) <= 0 return infeasible_guard else G_final = F_capped / (1 - R_capped - target_margin).",
+        "Step 4: Return P_new = G_final - buyer_paid_shipping."
+      ],
+      "unit_test_cases": [
+        {
+          "id": "us_below_10k_baseline_with_buyer_paid_shipping",
+          "region": "US",
+          "annual_sales_usd": 4500,
+          "offsite_ads_pct": 0.15,
+          "buyer_paid_shipping": 5.00,
+          "cogs": 12.00,
+          "mode": "target_profit",
+          "target_value": 10.00
+        },
+        {
+          "id": "us_above_10k_mandatory_12pct_uncapped_repricing_loop",
+          "region": "US",
+          "annual_sales_usd": 25000,
+          "offsite_ads_pct": 0.12,
+          "ad_share": 0.25,
+          "buyer_paid_shipping": 6.00,
+          "cogs": 18.00,
+          "mode": "target_margin",
+          "target_value": 0.25
+        },
+        {
+          "id": "high_ticket_order_well_above_100usd_offsite_ads_cap",
+          "region": "US",
+          "annual_sales_usd": 80000,
+          "offsite_ads_pct": 0.12,
+          "ad_share": 1.0,
+          "buyer_paid_shipping": 0.00,
+          "cogs": 650.00,
+          "mode": "target_profit",
+          "target_value": 300.00,
+          "expect_regime": "capped"
+        },
+        {
+          "id": "uncapped_infeasible_but_capped_feasible_boundary_test",
+          "region": "US",
+          "annual_sales_usd": 50000,
+          "offsite_ads_pct": 0.12,
+          "ad_share": 1.0,
+          "buyer_paid_shipping": 0.00,
+          "cogs": 150.00,
+          "mode": "target_margin",
+          "target_value": 0.80,
+          "expect_regime": "capped",
+          "note": "1 - R_uncapped - 0.80 <= 0 (uncapped infeasible), while 1 - R_capped - 0.80 > 0 (capped feasible, P_new > G_cap)."
+        },
+        {
+          "id": "uk_unregistered_vat_on_taxable_fees_plus_2_5pct_fx_plus_regulatory_fee",
+          "region": "UK",
+          "annual_sales_usd": 30000,
+          "vat_registered": false,
+          "apply_fx_conversion": true,
+          "offsite_ads_pct": 0.12,
+          "ad_share": 0.30,
+          "buyer_paid_shipping": 4.00,
+          "cogs": 14.00,
+          "mode": "target_margin",
+          "target_value": 0.22
+        },
+        {
+          "id": "both_regimes_infeasible_margin_guard_preventing_negative_or_infinite_price",
+          "region": "UK",
+          "annual_sales_usd": 30000,
+          "vat_registered": false,
+          "apply_fx_conversion": true,
+          "offsite_ads_pct": 0.12,
+          "ad_share": 1.0,
+          "buyer_paid_shipping": 0.00,
+          "cogs": 100.00,
+          "mode": "target_margin",
+          "target_value": 0.92,
+          "expect_error": "infeasible_guard"
+        }
+      ]
+    },
+    "regions": {
+      "US": {
+        "currency": "USD",
+        "payment_fee_pct": 0.03,
+        "payment_fee_fixed_local": 0.25,
+        "regulatory_operating_fee_pct": 0.0,
+        "supports_vat_gst_toggle": false,
+        "default_vat_gst_pct": 0.0,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "No seller-fee VAT/GST toggle in US.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+      },
+      "CA": {
+        "currency": "CAD",
+        "payment_fee_pct": 0.03,
+        "payment_fee_intl_pct": 0.04,
+        "payment_fee_fixed_local": 0.25,
+        "regulatory_operating_fee_pct": 0.0,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.05,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "3% + C$0.25 domestic/US orders, 4% + C$0.25 international. Federal GST 5% baseline; provincial HST/QST may apply for unregistered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+      },
+      "UK": {
+        "currency": "GBP",
+        "payment_fee_pct": 0.04,
+        "payment_fee_fixed_local": 0.20,
+        "regulatory_operating_fee_pct": 0.0048,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.20,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "Etsy Ireland UC bills UK seller fees including payment processing and regulatory fees with 20% VAT for non-VAT-registered sellers. Registered sellers supplying a valid VAT ID use reverse charge.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees"
+      },
+      "EU_DE": {
+        "currency": "EUR",
+        "payment_fee_pct": 0.04,
+        "payment_fee_fixed_local": 0.30,
+        "regulatory_operating_fee_pct": 0.0,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.19,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "19% German VAT applies to seller fees including payment processing for non-VAT-registered sellers; reverse charge applies with valid VAT ID.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees"
+      },
+      "EU_FR": {
+        "currency": "EUR",
+        "payment_fee_pct": 0.04,
+        "payment_fee_fixed_local": 0.30,
+        "regulatory_operating_fee_pct": 0.0114,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.20,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "20% French VAT applies to seller fees including payment processing and 1.14% regulatory operating fee for non-VAT-registered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees"
+      },
+      "EU_IT": {
+        "currency": "EUR",
+        "payment_fee_pct": 0.04,
+        "payment_fee_fixed_local": 0.30,
+        "regulatory_operating_fee_pct": 0.0080,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.22,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "22% Italian VAT applies to seller fees including payment processing and 0.80% regulatory operating fee for non-VAT-registered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees"
+      },
+      "EU_ES": {
+        "currency": "EUR",
+        "payment_fee_pct": 0.04,
+        "payment_fee_fixed_local": 0.30,
+        "regulatory_operating_fee_pct": 0.0088,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.21,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "21% Spanish VAT applies to seller fees including payment processing and 0.88% regulatory operating fee for non-VAT-registered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees"
+      },
+      "AU": {
+        "currency": "AUD",
+        "payment_fee_pct": 0.03,
+        "payment_fee_intl_pct": 0.04,
+        "payment_fee_fixed_local": 0.25,
+        "regulatory_operating_fee_pct": 0.0,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.10,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "3% + A$0.25 domestic, 4% + A$0.25 international. 10% GST toggle for non-GST-registered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+      },
+      "NZ": {
+        "currency": "NZD",
+        "payment_fee_pct": 0.04,
+        "payment_fee_fixed_local": 0.30,
+        "regulatory_operating_fee_pct": 0.0,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.15,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "15% NZ GST toggle for non-GST-registered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+      },
+      "SG": {
+        "currency": "SGD",
+        "payment_fee_pct": 0.044,
+        "payment_fee_fixed_local": 0.35,
+        "regulatory_operating_fee_pct": 0.0,
+        "supports_vat_gst_toggle": true,
+        "default_vat_gst_pct": 0.09,
+        "payment_fee_vat_exempt": false,
+        "tax_note": "9% Singapore GST toggle for non-GST-registered sellers.",
+        "source_url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+      }
+    }
+  },
+  "pod_providers": {
+    "ma_parent_disclosure": "Printful and Printify merged under parent company Fyul. Gelato is included as an independent Tier-1 fulfillment benchmark.",
+    "user_editable_cost_overrides": true,
+    "printify": {
+      "parent_company": "Fyul",
+      "free_monthly_usd": 0.0,
+      "premium_monthly_usd": 39.0,
+      "premium_annual_effective_monthly_usd": 24.99,
+      "premium_annual_billed_usd": 299.0,
+      "source_url": "https://printify.com/pricing/",
+      "skus": {
+        "unisex_tee": {
+          "label": "Bella+Canvas 3001 Unisex Jersey Short Sleeve Tee",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 11.29,
+          "paid_blank_usd": 9.04,
+          "first_unit_shipping_usd": { "US": 3.99, "UK": 4.95, "EU": 5.20, "AU": 7.50 }
+        },
+        "heavy_hoodie": {
+          "label": "Gildan 18500 Heavy Blend Hooded Sweatshirt",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 19.86,
+          "paid_blank_usd": 14.99,
+          "first_unit_shipping_usd": { "US": 7.39, "UK": 8.49, "EU": 9.10, "AU": 12.90 }
+        },
+        "mug_11oz": {
+          "label": "11oz White Glossy Ceramic Mug",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 5.03,
+          "paid_blank_usd": 3.75,
+          "first_unit_shipping_usd": { "US": 5.50, "UK": 5.80, "EU": 6.10, "AU": 8.90 }
+        }
+      }
+    },
+    "printful": {
+      "parent_company": "Fyul",
+      "free_monthly_usd": 0.0,
+      "growth_monthly_usd": 24.99,
+      "growth_free_unlock_threshold_usd": 12000.0,
+      "growth_free_unlock_basis": "Yearly qualifying order value paid to Printful (total order value minus discounts, shipping costs, taxes/VAT, and additional fees such as digitization or warehousing). Requires active Growth enrollment; reviewed at the end of each 30-day billing cycle.",
+      "growth_source_url": "https://help.printful.com/hc/en-us/articles/9748943912988-How-do-I-get-the-Printful-Growth-plan-for-free",
+      "us_holiday_surcharge": {
+        "amount_usd": 0.40,
+        "default_enabled": false,
+        "active_start": "2026-10-15",
+        "active_end": "2027-01-17",
+        "note": "Temporary per-order US shipping surcharge. Expires after January 17, 2027; optional toggle only.",
+        "source_url": "https://help.printful.com/hc/en-us/articles/360014066979-Temporary-shipping-surcharges"
+      },
+      "skus": {
+        "unisex_tee": {
+          "label": "Bella+Canvas 3001 Unisex Staple T-Shirt",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 11.92,
+          "paid_blank_usd": 9.40,
+          "first_unit_shipping_usd": { "US": 4.95, "UK": 4.79, "EU": 4.99, "AU": 7.99 }
+        },
+        "heavy_hoodie": {
+          "label": "Gildan 18500 Unisex Heavy Blend Hooded Sweatshirt",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 22.50,
+          "paid_blank_usd": 17.49,
+          "first_unit_shipping_usd": { "US": 8.79, "UK": 8.29, "EU": 8.49, "AU": 12.50 }
+        },
+        "mug_11oz": {
+          "label": "11oz White Glossy Ceramic Mug",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 6.95,
+          "paid_blank_usd": 5.26,
+          "first_unit_shipping_usd": { "US": 6.99, "UK": 6.29, "EU": 6.49, "AU": 9.49 }
+        }
+      }
+    },
+    "gelato": {
+      "parent_company": "Gelato AS (Independent)",
+      "free_monthly_usd": 0.0,
+      "source_url": "https://www.gelato.com/",
+      "skus": {
+        "unisex_tee": {
+          "label": "Bella+Canvas 3001 Unisex Jersey Tee",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 10.69,
+          "paid_blank_usd": 8.55,
+          "first_unit_shipping_usd": { "US": 4.99, "UK": 4.80, "EU": 4.75, "AU": 7.80 }
+        },
+        "heavy_hoodie": {
+          "label": "Gildan 18500 Heavy Blend Pullover Hoodie",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 21.59,
+          "paid_blank_usd": 17.27,
+          "first_unit_shipping_usd": { "US": 7.99, "UK": 7.50, "EU": 7.40, "AU": 12.00 }
+        },
+        "mug_11oz": {
+          "label": "11oz White Ceramic Mug",
+          "verification_tier": "public_catalog_estimate",
+          "free_blank_usd": 6.26,
+          "paid_blank_usd": 5.01,
+          "first_unit_shipping_usd": { "US": 5.49, "UK": 4.95, "EU": 4.85, "AU": 8.50 }
+        }
+      }
+    }
+  },
+  "seller_tools": {
+    "everbee": {
+      "hobby_monthly_usd": 0.0,
+      "growth_monthly_usd": 39.0,
+      "growth_annual_billed_usd": 299.0,
+      "business_monthly_usd": 99.0,
+      "business_annual_effective_monthly_usd": 69.0,
+      "business_annual_billed_usd": 828.0,
+      "source_url": "https://www.everbee.io/pricing"
+    }
+  }
+}
