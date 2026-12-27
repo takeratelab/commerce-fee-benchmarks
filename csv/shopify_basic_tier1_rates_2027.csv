@@ -1,0 +1,11 @@
+region,currency,plan_monthly_local,plan_annual_monthly_local,card_pct,card_fixed_local,third_party_gateway_surcharge_pct,source_url
+US,USD,39.0,29.0,0.029,0.3,0.02,https://www.shopify.com/pricing
+CA,CAD,49.0,37.0,0.028,0.3,0.02,https://www.shopify.com/pricing
+UK,GBP,25.0,19.0,0.02,0.25,0.02,https://www.shopify.com/pricing
+EU_DE,EUR,36.0,27.0,0.021,0.3,0.02,https://www.shopify.com/pricing
+EU_FR,EUR,36.0,27.0,0.021,0.3,0.02,https://www.shopify.com/pricing
+EU_IT,EUR,36.0,27.0,0.021,0.3,0.02,https://www.shopify.com/pricing
+EU_ES,EUR,36.0,27.0,0.021,0.3,0.02,https://www.shopify.com/pricing
+AU,AUD,56.0,42.0,0.017,0.3,0.02,https://www.shopify.com/pricing
+NZ,NZD,60.0,45.0,0.0265,0.3,0.02,https://www.shopify.com/pricing
+SG,SGD,52.0,39.0,0.032,0.5,0.02,https://www.shopify.com/pricing

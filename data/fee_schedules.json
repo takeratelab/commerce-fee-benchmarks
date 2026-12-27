@@ -1,5 +1,5 @@
 {
-  "schema_version": "2027.1",
+  "schema_version": "2027.2",
   "audit_date": "2026-12-27",
   "next_scheduled_audit": "2027-03-31",
   "fx_reference_date": "2026-12-27",
@@ -235,6 +235,7 @@
       "premium_monthly_usd": 39.0,
       "premium_annual_effective_monthly_usd": 24.99,
       "premium_annual_billed_usd": 299.0,
+      "premium_annual_billing_note": "Printify pricing page displays $24.99/mo effective rate billed upfront at $299.00/year (12 x $24.99 rounded to $299 upfront promo). Calculator uses $24.99/mo for monthly-equivalent subscription comparison.",
       "source_url": "https://printify.com/pricing/",
       "skus": {
         "unisex_tee": {
@@ -326,6 +327,27 @@
           "first_unit_shipping_usd": { "US": 5.49, "UK": 4.95, "EU": 4.85, "AU": 8.50 }
         }
       }
+    }
+  },
+  "shopify_basic": {
+    "monthly_usd": 39.0,
+    "annual_effective_monthly_usd": 29.0,
+    "annual_billed_usd": 348.0,
+    "default_app_stack_monthly_usd": 25.0,
+    "third_party_gateway_surcharge_pct": 0.02,
+    "user_editable_overrides": true,
+    "source_url": "https://www.shopify.com/pricing",
+    "regions": {
+      "US": { "currency": "USD", "card_pct": 0.029, "card_fixed_local": 0.30, "plan_monthly_local": 39.0, "plan_annual_monthly_local": 29.0 },
+      "CA": { "currency": "CAD", "card_pct": 0.028, "card_fixed_local": 0.30, "plan_monthly_local": 49.0, "plan_annual_monthly_local": 37.0 },
+      "UK": { "currency": "GBP", "card_pct": 0.020, "card_fixed_local": 0.25, "plan_monthly_local": 25.0, "plan_annual_monthly_local": 19.0 },
+      "EU_DE": { "currency": "EUR", "card_pct": 0.021, "card_fixed_local": 0.30, "plan_monthly_local": 36.0, "plan_annual_monthly_local": 27.0 },
+      "EU_FR": { "currency": "EUR", "card_pct": 0.021, "card_fixed_local": 0.30, "plan_monthly_local": 36.0, "plan_annual_monthly_local": 27.0 },
+      "EU_IT": { "currency": "EUR", "card_pct": 0.021, "card_fixed_local": 0.30, "plan_monthly_local": 36.0, "plan_annual_monthly_local": 27.0 },
+      "EU_ES": { "currency": "EUR", "card_pct": 0.021, "card_fixed_local": 0.30, "plan_monthly_local": 36.0, "plan_annual_monthly_local": 27.0 },
+      "AU": { "currency": "AUD", "card_pct": 0.017, "card_fixed_local": 0.30, "plan_monthly_local": 56.0, "plan_annual_monthly_local": 42.0 },
+      "NZ": { "currency": "NZD", "card_pct": 0.0265, "card_fixed_local": 0.30, "plan_monthly_local": 60.0, "plan_annual_monthly_local": 45.0 },
+      "SG": { "currency": "SGD", "card_pct": 0.032, "card_fixed_local": 0.50, "plan_monthly_local": 52.0, "plan_annual_monthly_local": 39.0 }
     }
   },
   "seller_tools": {
