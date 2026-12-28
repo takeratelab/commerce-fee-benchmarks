@@ -1,4 +1,4 @@
-# Commerce Fee Benchmarks (v2027.1)
+# Commerce Fee Benchmarks (v2027.2)
 
 Open MIT-licensed unit-economics dataset maintained by **TakeRateLab**, covering verified Tier-1 global marketplace fees, regulatory operating fees, seller-fee VAT/GST rules, print-on-demand subscription tiers, and regional fulfillment hub shipping estimates.
 
@@ -6,9 +6,10 @@ Open MIT-licensed unit-economics dataset maintained by **TakeRateLab**, covering
 
 ## Dataset Contents
 
-- `data/fee_schedules.json`: Canonical machine-readable schema (`v2027.1`, audited 2026-12-27)
+- `data/fee_schedules.json`: Canonical machine-readable schema (`v2027.2`, audited 2026-12-27)
 - `csv/etsy_tier1_country_fees_2027.csv`: 10-region Etsy payment processing, regulatory fees, VAT/GST defaults, and source URLs
-- `csv/pod_subscription_tiers_2027.csv`: Printify, Printful, and Gelato subscription plans, parent ownership, `$12,000` qualifying blank-spend unlock rule, and temporary US holiday surcharge dates
+- `csv/shopify_basic_tier1_rates_2027.csv`: 10-region Shopify Basic monthly/annual rates, payment processing, and transaction fees
+- `csv/pod_subscription_tiers_2027.csv`: Printify (`$299.00/yr` upfront / `$24.99/mo` effective), Printful, and Gelato subscription plans, parent ownership, `$12,000` qualifying blank-spend unlock rule, and temporary US holiday surcharge dates
 - `csv/pod_sku_hub_benchmarks_2027.csv`: Bella+Canvas 3001, Gildan 18500, and 11oz Ceramic Mug Free/Paid blank prices and US/UK/EU/AU first-unit shipping
 - `csv/everbee_pricing_2026_2027.csv`: Published Hobby, Growth, and Business pricing tiers
 - `scripts/export_csvs.py`: Reproducible generator building all flat CSVs directly from `data/fee_schedules.json`
