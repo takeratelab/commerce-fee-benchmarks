@@ -1,5 +1,5 @@
 {
-  "schema_version": "2027.2",
+  "schema_version": "2027.2.1",
   "audit_date": "2026-12-27",
   "next_scheduled_audit": "2027-03-31",
   "fx_reference_date": "2026-12-27",
@@ -128,11 +128,11 @@
         "payment_fee_pct": 0.03,
         "payment_fee_intl_pct": 0.04,
         "payment_fee_fixed_local": 0.25,
-        "regulatory_operating_fee_pct": 0.0,
+        "regulatory_operating_fee_pct": 0.005,
         "supports_vat_gst_toggle": true,
         "default_vat_gst_pct": 0.05,
         "payment_fee_vat_exempt": false,
-        "tax_note": "3% + C$0.25 domestic/US orders, 4% + C$0.25 international. Federal GST 5% baseline; provincial HST/QST may apply for unregistered sellers.",
+        "tax_note": "3% + C$0.25 domestic/US orders, 4% + C$0.25 international. 0.50% Regulatory Operating Fee applies to item price + shipping + gift wrap (excl. tax). Federal GST 5% baseline; provincial HST/QST may apply for unregistered sellers.",
         "source_url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
       },
       "UK": {

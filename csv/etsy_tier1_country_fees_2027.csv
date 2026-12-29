@@ -1,6 +1,6 @@
 region,currency,payment_fee_pct,payment_fee_intl_pct,payment_fee_fixed_local,regulatory_operating_fee_pct,supports_vat_gst_toggle,default_vat_gst_pct,payment_fee_vat_exempt,source_url
 US,USD,0.03,0.03,0.25,0.0,False,0.0,False,https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy
-CA,CAD,0.03,0.04,0.25,0.0,True,0.05,False,https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy
+CA,CAD,0.03,0.04,0.25,0.005,True,0.05,False,https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy
 UK,GBP,0.04,0.04,0.2,0.0048,True,0.2,False,https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees
 EU_DE,EUR,0.04,0.04,0.3,0.0,True,0.19,False,https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees
 EU_FR,EUR,0.04,0.04,0.3,0.0114,True,0.2,False,https://help.etsy.com/hc/en-us/articles/360000343968-How-VAT-Is-Collected-on-Seller-Fees

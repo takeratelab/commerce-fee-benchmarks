@@ -1,4 +1,4 @@
-# Commerce Fee Benchmarks (v2027.2)
+# Commerce Fee Benchmarks (v2027.2.1)
 
 Open MIT-licensed unit-economics dataset maintained by **TakeRateLab**, covering verified Tier-1 global marketplace fees, regulatory operating fees, seller-fee VAT/GST rules, print-on-demand subscription tiers, and regional fulfillment hub shipping estimates.
 
@@ -6,7 +6,7 @@ Open MIT-licensed unit-economics dataset maintained by **TakeRateLab**, covering
 
 ## Dataset Contents
 
-- `data/fee_schedules.json`: Canonical machine-readable schema (`v2027.2`, audited 2026-12-27)
+- `data/fee_schedules.json`: Canonical machine-readable schema (`v2027.2.1`, audited 2026-12-29)
 - `csv/etsy_tier1_country_fees_2027.csv`: 10-region Etsy payment processing, regulatory fees, VAT/GST defaults, and source URLs
 - `csv/shopify_basic_tier1_rates_2027.csv`: 10-region Shopify Basic monthly/annual rates, payment processing, and transaction fees
 - `csv/pod_subscription_tiers_2027.csv`: Printify (`$299.00/yr` upfront / `$24.99/mo` effective), Printful, and Gelato subscription plans, parent ownership, `$12,000` qualifying blank-spend unlock rule, and temporary US holiday surcharge dates
